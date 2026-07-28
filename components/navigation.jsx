@@ -1,9 +1,6 @@
 import {
-    SignInButton,
-    SignOutButton,
-    SignUpButton,
-    // UserButton,
     Show,
+    SignInButton,
     UserButton,
 } from "@clerk/nextjs";
 import Link from "next/link";
@@ -22,10 +19,9 @@ export const Navigation = () => {
                         <Show when="signed-out">
                             <SignInButton mode="modal" />
                         </Show>
-                        {/* <UserButton /> */}
+
                         <Show when="signed-in">
-                            <Link href="/user-profile">Profile</Link>
-                            <SignOutButton />
+                            <UserButton mode="modal" />
                         </Show>
                     </div>
                 </div>
